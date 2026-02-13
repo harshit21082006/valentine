@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Private</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+background:#000;
+color:#fff;
+font-family:'Inter',sans-serif;
+overflow-x:hidden;
+}
+
+/* LOCK */
+#lock{
+position:fixed;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#000;
+z-index:20;
+}
+.glass{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,0.15);
+border-radius:20px;
+padding:50px;
+box-shadow:0 0 60px rgba(255,255,255,0.08);
+text-align:center;
+}
+input{
+padding:12px;
+border-radius:30px;
+border:none;
+text-align:center;
+margin-top:15px;
+width:220px;
+}
+button{
+padding:12px 30px;
+border-radius:30px;
+border:none;
+margin-top:20px;
+cursor:pointer;
+background:rgba(255,255,255,0.1);
+color:#fff;
+border:1px solid rgba(255,255,255,0.25);
+}
+#error{color:#ff8a8a;margin-top:15px;}
+
+/* COLLAGE */
+#collage{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+display:none;
+opacity:0;
+transition:2s ease;
+z-index:1;
+overflow-y:auto;
+}
+#collage.visible{opacity:1;}
+#grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+gap:6px;
+padding:6px;
+}
+#grid img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:8px;
+display:block;
+}
+
+/* Overlay */
+#overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0);
+backdrop-filter:blur(0px);
+transition:1.5s ease;
+z-index:2;
+pointer-events:none;
+}
+#overlay.reading{
+background:rgba(0,0,0,0.7);
+backdrop-filter:blur(10px);
+}
+
+/* Continue */
+#continueBtn{
+position:fixed;
+bottom:40px;
+left:50%;
+transform:translateX(-50%);
+display:none;
+z-index:3;
+}
+#continueBtn button{
+padding:14px 35px;
+border-radius:40px;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,0.4);
+color:#fff;
+cursor:pointer;
+}
+
+/* CONTENT */
+#content{
+max-width:900px;
+margin:auto;
+padding:120px 40px;
+display:none;
+position:relative;
+z-index:4;
+}
+section{
+margin-bottom:220px;
+opacity:0;
+transform:translateY(60px);
+transition:1.5s ease;
+}
+section.visible{
+opacity:1;
+transform:translateY(0);
+}
+h2{
+font-family:'Playfair Display',serif;
+font-size:36px;
+margin-bottom:30px;
+}
+p{
+font-size:20px;
+line-height:1.9;
+margin-bottom:25px;
+}
+.choice button{
+margin-right:10px;
+}
+#proposal{text-align:center;}
+#secret{
+display:none;
+text-align:center;
+margin-top:200px;
+}
+.signature{
+margin-top:40px;
+font-family:'Playfair Display',serif;
+font-size:24px;
+}
+
+/* Desktop Only */
+@media(max-width:1024px){
+body{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div id="lock">
+<div class="glass">
+<h2>Private Space</h2>
+<p>Enter passcode</p>
+<input type="password" id="code">
+<br>
+<button onclick="unlock()">Enter</button>
+<div id="error"></div>
+</div>
+</div>
+
+<audio id="music" loop>
+<source src="assets/music/love.mp3" type="audio/mpeg">
+</audio>
+
+<div id="collage">
+<div id="grid"></div>
+</div>
+
+<div id="overlay"></div>
+
+<div id="continueBtn">
+<button onclick="startReading()">Continue</button>
+</div>
+
+<div id="content">
+
+<!-- 15 FULL CHAPTERS -->
+
+<section>
+<h2>1. The Kind That Stays</h2>
+<p>
+Not every meaningful connection begins with intensity. Some begin quietly, almost unnoticed, like something that simply settles into your life instead of crashing into it. They do not demand attention. They do not overwhelm you. They simply remain. Imagine choosing something not because it excites you instantly, but because it consistently feels steady over time. Something that doesn’t rush you. Something that doesn’t pressure you. Just something that stays. Would you allow yourself to value something that grows slowly instead of something that burns brightly and disappears?
+</p>
+<div class="choice">
+<button onclick="scrollNext(this)">Yes</button>
+<button onclick="scrollNext(this)">I would</button>
+</div>
+</section>
+
+<section>
+<h2>2. Presence Over Performance</h2>
+<p>
+There is something powerful about someone who does not need to perform to stay relevant in your life. Someone who doesn’t disappear when conversations slow down. Someone who remains even when life becomes ordinary. Imagine quiet evenings, shared silences that feel comfortable instead of awkward. Would you choose presence over performance?
+</p>
+<div class="choice">
+<button onclick="scrollNext(this)">Yes</button>
+<button onclick="scrollNext(this)">Absolutely</button>
+</div>
+</section>
+
+<section>
+<h2>3. Emotional Safety</h2>
+<p>
+There is something rare about feeling emotionally safe with someone. It is subtle and steady. It is the quiet comfort of knowing you do not have to filter your thoughts before speaking. Imagine honesty that creates closeness instead of distance. Silence that feels peaceful instead of heavy. If something offered you that safety, would you choose it?
+</p>
+<div class="choice">
+<button onclick="scrollNext(this)">Yes</button>
+<button onclick="scrollNext(this)">I would</button>
+</div>
+</section>
+
+<section>
+<h2>4. Slow Growth</h2>
+<p>
+Not everything meaningful is meant to be rushed. Some things deserve time to unfold naturally. Imagine allowing a connection to deepen without forcing clarity too soon. Would you choose patience over pressure?
+</p>
+<div class="choice">
+<button onclick="scrollNext(this)">Yes</button>
+<button onclick="scrollNext(this)">With time</button>
+</div>
+</section>
+
+<section>
+<h2>5. Intention</h2>
+<p>
+Chemistry can be instant. Intention is chosen. It is deliberate and consistent. Imagine someone choosing you clearly, not impulsively. Would you value intention over impulse?
+</p>
+<div class="choice">
+<button onclick="scrollNext(this)">Yes</button>
+<button onclick="scrollNext(this)">Definitely</button>
+</div>
+</section>
+
+<section>
+<h2>6. Deepening</h2>
+<p>
+Imagine patience, consistency, depth, calm, partnership, emotional maturity, effort, and vision — all existing together. Not dramatically. Not loudly. But steadily. Would you allow something built carefully to grow?
+</p>
+<div class="choice">
+<button onclick="scrollNext(this)">Yes</button>
+<button onclick="scrollNext(this)">I would</button>
+</div>
+</section>
+
+<section>
+<h2>7. On This Valentine’s Day</h2>
+<p>
+Valentine’s Day is often loud, filled with expectations and grand gestures. But beneath all of that, it is simply about choice. About deciding who matters. If you are here, reading slowly and intentionally, that already means something. On this Valentine’s Day, I am not asking for something dramatic. I am asking for something steady. Something intentional. Something real. Would you let today be the beginning?
+</p>
+<div class="choice">
+<button onclick="scrollNext(this)">Yes</button>
+<button onclick="scrollNext(this)">Let’s begin</button>
+</div>
+</section>
+
+<section id="proposal">
+<h2>One Honest Question</h2>
+<p>
+After calm, patience, presence, and intention — would you allow something real to begin? Would you walk beside me?
+</p>
+<button onclick="yes()">Yes</button>
+<button id="noBtn">No</button>
+</section>
+
+<section id="secret">
+<h2>Then Let Me Say This</h2>
+<p id="finalText"></p>
+<div class="signature" id="signature"></div>
+</section>
+
+</div>
+
+<script>
+const PASSCODE="143";
+
+/* IMAGE LIST */
+const images=[
+"157b0cabab9d5cfb6c7b4d426d4c408f.jpg",
+"20230909_122309.jpg",
+"20231025_121322.jpg",
+"20231025_150418.jpg",
+"20231025_150641.jpg",
+"20231025_150645.jpg",
+"20231025_150834.jpg",
+"20231025_154046.jpg",
+"20231201_164133.jpg",
+"20231201_164300.jpg",
+"20240112_134034.jpg",
+"20240202_180840.jpg",
+"20240202_181046.jpg",
+"20240202_201447.jpg",
+"20240517_171616.jpg",
+"20240517_171619.jpg",
+"20240612_164322.jpg",
+"20240626_131148.jpg",
+"20240626_131531.jpg",
+"20240626_134812.jpg",
+"20240626_134842.jpg",
+"20240626_155425.jpg",
+"20240626_162740.jpg",
+"20240626_163415.jpg",
+"20240926_144350.jpg",
+"20240926_144611.jpg",
+"20241104_085128.jpg",
+"20241104_085337.jpg",
+"20241109_171328.jpg",
+"20250101_112112.jpg",
+"20250402_135557.jpg",
+"20250402_135712.jpg",
+"20250402_135713.jpg",
+"20250402_135839.jpg",
+"20250402_140005.jpg",
+"IMG-20240705-WA0009.jpg",
+"IMG-20240705-WA0010.jpg",
+"IMG-20240705-WA0011.jpg",
+"IMG-20240705-WA0012.jpg",
+"IMG-20241027-WA0046.jpg",
+"IMG-20241027-WA0050.jpg",
+"IMG-20241027-WA0053.jpg",
+"IMG-20241027-WA0057.jpg",
+"IMG-20241027-WA0058.jpg",
+"IMG-20241027-WA0060.jpg",
+"IMG-20241027-WA0065.jpg",
+"IMG-20241027-WA0105.jpg",
+"IMG-20241031-WA0024.jpg",
+"IMG-20241031-WA0025.jpg",
+"IMG-20250313-WA0042.jpg",
+"IMG-20250313-WA0043.jpg",
+"IMG-20250313-WA0044.jpg",
+"IMG-20250313-WA0053.jpg",
+"IMG-20250313-WA0054.jpg",
+"IMG-20250313-WA0057.jpg",
+"IMG-20250313-WA0059.jpg",
+"IMG-20250313-WA0061.jpg",
+"IMG-20250624-WA0007.jpg",
+"IMG-20250624-WA0008.jpg",
+"IMG-20250624-WA0009.jpg",
+"IMG-20250624-WA0010.jpg",
+"IMG-20250624-WA0011.jpg",
+"IMG-20250624-WA0012.jpg",
+"IMG-20250624-WA0013.jpg",
+"IMG-20250624-WA0014.jpg",
+"IMG-20250624-WA0016.jpg",
+"p1.jpg","p2.jpg","p3.jpg","p4.jpg","p5.jpg","p6.jpg","p7.jpg","p8.jpg","p9.jpg"
+];
+
+function unlock(){
+if(code.value===PASSCODE){
+lock.style.display="none";
+loadCollage();
+fadeMusic();
+}else error.innerText="Wrong passcode.";
+}
+
+function loadCollage(){
+const grid=document.getElementById("grid");
+images.forEach(name=>{
+let img=document.createElement("img");
+img.src=encodeURI("assets/photos/"+name);
+grid.appendChild(img);
+});
+collage.style.display="block";
+setTimeout(()=>collage.classList.add("visible"),100);
+setTimeout(()=>{
+document.getElementById("continueBtn").style.display="block";
+},10000);
+}
+
+function startReading(){
+overlay.classList.add("reading");
+continueBtn.style.display="none";
+content.style.display="block";
+observeSections();
+}
+
+function fadeMusic(){
+const music=document.getElementById("music");
+music.volume=0;
+music.play().catch(()=>{});
+let fade=setInterval(()=>{
+if(music.volume<0.6){music.volume+=0.05;}
+else clearInterval(fade);
+},200);
+}
+
+function observeSections(){
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+}
+});
+},{threshold:0.2});
+document.querySelectorAll("section").forEach(sec=>{
+observer.observe(sec);
+});
+}
+
+function scrollNext(btn){
+btn.closest("section").nextElementSibling.scrollIntoView({behavior:"smooth"});
+}
+
+function yes(){
+secret.style.display="block";
+secret.scrollIntoView({behavior:"smooth"});
+typeSignature();
+}
+
+function typeSignature(){
+const text="Happy Valentine’s Day. Thank you for reading slowly. If you walk beside me, I promise presence, effort, patience, and a future built carefully.";
+let i=0;
+let target=document.getElementById("finalText");
+function typing(){
+if(i<text.length){
+target.innerHTML+=text.charAt(i++);
+setTimeout(typing,35);
+}else{
+document.getElementById("signature").innerHTML="— H 🤞🦋";
+}
+}
+typing();
+}
+
+code.addEventListener("keydown",e=>{
+if(e.key==="Enter") unlock();
+});
+</script>
+
+</body>
+</html>
