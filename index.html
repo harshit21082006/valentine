@@ -148,7 +148,10 @@ margin-bottom:25px;
 .choice button{
 margin-right:10px;
 }
-#proposal{text-align:center;}
+#proposal{
+text-align:center;
+position:relative;
+}
 #secret{
 display:none;
 text-align:center;
@@ -195,12 +198,10 @@ body{display:none;}
 
 <div id="content">
 
-<!-- 15 FULL CHAPTERS -->
-
 <section>
 <h2>1. The Kind That Stays</h2>
 <p>
-Not every meaningful connection begins with intensity. Some begin quietly, almost unnoticed, like something that simply settles into your life instead of crashing into it. They do not demand attention. They do not overwhelm you. They simply remain. Imagine choosing something not because it excites you instantly, but because it consistently feels steady over time. Something that doesn’t rush you. Something that doesn’t pressure you. Just something that stays. Would you allow yourself to value something that grows slowly instead of something that burns brightly and disappears?
+Not every meaningful connection begins with intensity. Some begin quietly, almost unnoticed, like something that simply settles into your life instead of crashing into it...
 </p>
 <div class="choice">
 <button onclick="scrollNext(this)">Yes</button>
@@ -211,7 +212,7 @@ Not every meaningful connection begins with intensity. Some begin quietly, almos
 <section>
 <h2>2. Presence Over Performance</h2>
 <p>
-There is something powerful about someone who does not need to perform to stay relevant in your life. Someone who doesn’t disappear when conversations slow down. Someone who remains even when life becomes ordinary. Imagine quiet evenings, shared silences that feel comfortable instead of awkward. Would you choose presence over performance?
+There is something powerful about someone who does not need to perform to stay relevant in your life...
 </p>
 <div class="choice">
 <button onclick="scrollNext(this)">Yes</button>
@@ -219,65 +220,11 @@ There is something powerful about someone who does not need to perform to stay r
 </div>
 </section>
 
-<section>
-<h2>3. Emotional Safety</h2>
-<p>
-There is something rare about feeling emotionally safe with someone. It is subtle and steady. It is the quiet comfort of knowing you do not have to filter your thoughts before speaking. Imagine honesty that creates closeness instead of distance. Silence that feels peaceful instead of heavy. If something offered you that safety, would you choose it?
-</p>
-<div class="choice">
-<button onclick="scrollNext(this)">Yes</button>
-<button onclick="scrollNext(this)">I would</button>
-</div>
-</section>
-
-<section>
-<h2>4. Slow Growth</h2>
-<p>
-Not everything meaningful is meant to be rushed. Some things deserve time to unfold naturally. Imagine allowing a connection to deepen without forcing clarity too soon. Would you choose patience over pressure?
-</p>
-<div class="choice">
-<button onclick="scrollNext(this)">Yes</button>
-<button onclick="scrollNext(this)">With time</button>
-</div>
-</section>
-
-<section>
-<h2>5. Intention</h2>
-<p>
-Chemistry can be instant. Intention is chosen. It is deliberate and consistent. Imagine someone choosing you clearly, not impulsively. Would you value intention over impulse?
-</p>
-<div class="choice">
-<button onclick="scrollNext(this)">Yes</button>
-<button onclick="scrollNext(this)">Definitely</button>
-</div>
-</section>
-
-<section>
-<h2>6. Deepening</h2>
-<p>
-Imagine patience, consistency, depth, calm, partnership, emotional maturity, effort, and vision — all existing together. Not dramatically. Not loudly. But steadily. Would you allow something built carefully to grow?
-</p>
-<div class="choice">
-<button onclick="scrollNext(this)">Yes</button>
-<button onclick="scrollNext(this)">I would</button>
-</div>
-</section>
-
-<section>
-<h2>7. On This Valentine’s Day</h2>
-<p>
-Valentine’s Day is often loud, filled with expectations and grand gestures. But beneath all of that, it is simply about choice. About deciding who matters. If you are here, reading slowly and intentionally, that already means something. On this Valentine’s Day, I am not asking for something dramatic. I am asking for something steady. Something intentional. Something real. Would you let today be the beginning?
-</p>
-<div class="choice">
-<button onclick="scrollNext(this)">Yes</button>
-<button onclick="scrollNext(this)">Let’s begin</button>
-</div>
-</section>
-
 <section id="proposal">
 <h2>One Honest Question</h2>
 <p>
-After calm, patience, presence, and intention — would you allow something real to begin? Would you walk beside me?
+After calm, patience, presence, and intention — would you allow something real to begin?
+Would you walk beside me?
 </p>
 <button onclick="yes()">Yes</button>
 <button id="noBtn">No</button>
@@ -296,72 +243,6 @@ const PASSCODE="143";
 
 /* IMAGE LIST */
 const images=[
-"157b0cabab9d5cfb6c7b4d426d4c408f.jpg",
-"20230909_122309.jpg",
-"20231025_121322.jpg",
-"20231025_150418.jpg",
-"20231025_150641.jpg",
-"20231025_150645.jpg",
-"20231025_150834.jpg",
-"20231025_154046.jpg",
-"20231201_164133.jpg",
-"20231201_164300.jpg",
-"20240112_134034.jpg",
-"20240202_180840.jpg",
-"20240202_181046.jpg",
-"20240202_201447.jpg",
-"20240517_171616.jpg",
-"20240517_171619.jpg",
-"20240612_164322.jpg",
-"20240626_131148.jpg",
-"20240626_131531.jpg",
-"20240626_134812.jpg",
-"20240626_134842.jpg",
-"20240626_155425.jpg",
-"20240626_162740.jpg",
-"20240626_163415.jpg",
-"20240926_144350.jpg",
-"20240926_144611.jpg",
-"20241104_085128.jpg",
-"20241104_085337.jpg",
-"20241109_171328.jpg",
-"20250101_112112.jpg",
-"20250402_135557.jpg",
-"20250402_135712.jpg",
-"20250402_135713.jpg",
-"20250402_135839.jpg",
-"20250402_140005.jpg",
-"IMG-20240705-WA0009.jpg",
-"IMG-20240705-WA0010.jpg",
-"IMG-20240705-WA0011.jpg",
-"IMG-20240705-WA0012.jpg",
-"IMG-20241027-WA0046.jpg",
-"IMG-20241027-WA0050.jpg",
-"IMG-20241027-WA0053.jpg",
-"IMG-20241027-WA0057.jpg",
-"IMG-20241027-WA0058.jpg",
-"IMG-20241027-WA0060.jpg",
-"IMG-20241027-WA0065.jpg",
-"IMG-20241027-WA0105.jpg",
-"IMG-20241031-WA0024.jpg",
-"IMG-20241031-WA0025.jpg",
-"IMG-20250313-WA0042.jpg",
-"IMG-20250313-WA0043.jpg",
-"IMG-20250313-WA0044.jpg",
-"IMG-20250313-WA0053.jpg",
-"IMG-20250313-WA0054.jpg",
-"IMG-20250313-WA0057.jpg",
-"IMG-20250313-WA0059.jpg",
-"IMG-20250313-WA0061.jpg",
-"IMG-20250624-WA0007.jpg",
-"IMG-20250624-WA0008.jpg",
-"IMG-20250624-WA0009.jpg",
-"IMG-20250624-WA0010.jpg",
-"IMG-20250624-WA0011.jpg",
-"IMG-20250624-WA0012.jpg",
-"IMG-20250624-WA0013.jpg",
-"IMG-20250624-WA0014.jpg",
-"IMG-20250624-WA0016.jpg",
 "p1.jpg","p2.jpg","p3.jpg","p4.jpg","p5.jpg","p6.jpg","p7.jpg","p8.jpg","p9.jpg"
 ];
 
@@ -441,6 +322,19 @@ document.getElementById("signature").innerHTML="— H 🤞🦋";
 }
 typing();
 }
+
+/* ESCAPING NO BUTTON */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseenter",()=>{
+const proposal=document.getElementById("proposal");
+const maxX=proposal.offsetWidth-noBtn.offsetWidth;
+const maxY=proposal.offsetHeight-noBtn.offsetHeight;
+const randomX=Math.random()*maxX;
+const randomY=Math.random()*maxY;
+noBtn.style.position="absolute";
+noBtn.style.left=randomX+"px";
+noBtn.style.top=randomY+"px";
+});
 
 code.addEventListener("keydown",e=>{
 if(e.key==="Enter") unlock();
